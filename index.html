@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <title>AI Credit Risk Intelligence Platform</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<nav class="navbar fintech-navbar">
+    <div class="container">
+        <span class="navbar-brand">⚡ AI Credit Risk Intelligence Platform</span>
+    </div>
+</nav>
+
+<div class="container mt-5">
+    <div class="card fintech-card p-4">
+
+        <h4 class="text-center text-white mb-2">Applicant Credit Evaluation</h4>
+        <p class="text-center text-white mb-4">
+            Enter amounts in INR (₹). System auto-normalizes to USD for AI inference.
+        </p>
+
+        <form method="POST" action="/predict">
+            <div class="row g-3">
+
+                <div class="col-md-6">
+                    <label class="form-label">Gender</label>
+                    <select class="form-select" name="gender" required>
+                        <option value="1">Male</option>
+                        <option value="0">Female</option>
+                    </select>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">Marital Status</label>
+                    <select class="form-select" name="married" required>
+                        <option value="1">Married</option>
+                        <option value="0">Single</option>
+                    </select>
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label">Dependents</label>
+                    <input type="number" class="form-control" name="dependents" value="0" required>
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label">Education</label>
+                    <select class="form-select" name="education" required>
+                        <option value="1">Graduate</option>
+                        <option value="0">Not Graduate</option>
+                    </select>
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label">Self Employed</label>
+                    <select class="form-select" name="self_employed" required>
+                        <option value="0">No</option>
+                        <option value="1">Yes</option>
+                    </select>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">Applicant Income (₹)</label>
+                    <input type="number" class="form-control" name="applicant_income" required>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">Co-Applicant Income (₹)</label>
+                    <input type="number" class="form-control" name="coapplicant_income" value="0" required>
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label">Loan Amount (₹)</label>
+                    <input type="number" class="form-control" name="loan_amount" required>
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label">Loan Term (Months)</label>
+                    <input type="number" class="form-control" name="loan_amount_term" value="360" required>
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label">Credit History</label>
+                    <select class="form-select" name="credit_history" required>
+                        <option value="1">Good</option>
+                        <option value="0">Bad</option>
+                    </select>
+                </div>
+
+                <div class="col-md-12">
+                    <label class="form-label">Property Area</label>
+                    <select class="form-select" name="property_area" required>
+                        <option value="2">Urban</option>
+                        <option value="1">Semi-Urban</option>
+                        <option value="0">Rural</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <button type="submit" class="btn fintech-btn w-100 mt-4">
+                Run AI Credit Assessment
+            </button>
+        </form>
+
+        {% if prediction_text %}
+        <div class="alert alert-info mt-4 text-center">
+            <strong>{{ prediction_text }}</strong><br>
+            Approval Probability: {{ probability }}<br>
+            Risk Level: {{ risk }}
+        </div>
+
+        <ul class="text-white">
+            {% for r in reasons %}
+            <li>{{ r }}</li>
+            {% endfor %}
+        </ul>
+        {% endif %}
+
+    </div>
+</div>
+
+<footer class="fintech-footer">
+    © 2026 AI Credit Risk Intelligence • FinTech ML Project
+</footer>
+
+</body>
+</html>
+
